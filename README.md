@@ -74,7 +74,7 @@ done
 ### Interactive (recommended)
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ubuntu-no-telemetry.git
+git clone https://github.com/RaymonDev/ubuntu-no-telemetry.git
 cd ubuntu-no-telemetry
 chmod +x ubuntu2604_privacy.sh
 sudo ./ubuntu2604_privacy.sh
