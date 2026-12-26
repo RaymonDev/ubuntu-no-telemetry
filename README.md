@@ -9,7 +9,7 @@
 [![Shell: bash](https://img.shields.io/badge/shell-bash-89e051?logo=gnubash&logoColor=white)](ubuntu-no-telemetry.sh)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[Quick start](#-quick-start) · [What it turns off](#-what-it-turns-off) · [Your desktop is safe](#%EF%B8%8F-your-desktop-is-safe) · [Options](#%EF%B8%8F-options) · [Undo](#%EF%B8%8F-undo-everything) · [FAQ](#-faq)
+[Quick start](#-quick-start) · [What it turns off](#-what-it-turns-off) · [Your desktop is safe](#-your-desktop-is-safe) · [Options](#-options) · [Undo](#-undo-everything) · [FAQ](#-faq)
 
 </div>
 
@@ -18,7 +18,7 @@
 - **Audit first.** `--check` shows what on your machine is still sending data, and changes nothing.
 - **You stay in control.** Every step explains what it does and waits for you (Enter = run, `s` = skip, `q` = stop).
 - **Nothing is permanent.** Every change is recorded, and `--restore` puts it all back.
-- **Your desktop is never removed.** The script refuses any change that would take GNOME, GDM or another desktop component with it. [Details below](#%EF%B8%8F-your-desktop-is-safe).
+- **Your desktop is never removed.** The script refuses any change that would take GNOME, GDM or another desktop component with it. [Details below](#-your-desktop-is-safe).
 
 > [!NOTE]
 > **Looking for `ubuntu2604_privacy.sh`?** This is the same project. The repository used to be called `ubuntu2604-privacy`, and the script is now `ubuntu-no-telemetry.sh`. Download it below.
@@ -85,7 +85,7 @@ Every step checks what is actually installed and skips what is missing, so runni
 
 ---
 
-## 🛡️ Your desktop is safe
+## ✅ Your desktop is safe
 
 Older versions of this script ran `apt autoremove` after removing telemetry packages, and on some systems that also removed `gdm3` and `gnome-shell`, leaving only a text console. **Version 2 was rebuilt so this cannot happen:**
 
@@ -99,7 +99,7 @@ Every rule above is covered by the [integration test](tests/container-test.sh), 
 
 ---
 
-## ⚙️ Options
+## 🔧 Options
 
 ```text
 sudo ./ubuntu-no-telemetry.sh [mode] [options]
@@ -134,7 +134,7 @@ sudo ./ubuntu-no-telemetry.sh --only gnome,firefox
 
 ---
 
-## ↩️ Undo everything
+## 🔄 Undo everything
 
 ```bash
 sudo ./ubuntu-no-telemetry.sh --restore
@@ -181,7 +181,7 @@ sudo ./ubuntu-no-telemetry.sh --only snap --remove-snap
 
 ---
 
-## 🖥️ Compatibility
+## 💻 Compatibility
 
 | System | Status |
 |---|---|
@@ -245,7 +245,7 @@ It only stops data collection. It doesn't configure a firewall, harden SSH, set 
 
 ## 🧪 How it's tested
 
-[`tests/container-test.sh`](tests/container-test.sh) installs the real telemetry packages in a throwaway Ubuntu 26.04 container and runs the script against them. It covers `--check`, `--dry-run`, the interactive prompts, a full run, a second run, new users, `--restore`, and every rule in [Your desktop is safe](#%EF%B8%8F-your-desktop-is-safe). CI runs it, together with ShellCheck, on every push.
+[`tests/container-test.sh`](tests/container-test.sh) installs the real telemetry packages in a throwaway Ubuntu 26.04 container and runs the script against them. It covers `--check`, `--dry-run`, the interactive prompts, a full run, a second run, new users, `--restore`, and every rule in [Your desktop is safe](#-your-desktop-is-safe). CI runs it, together with ShellCheck, on every push.
 
 ```bash
 docker run --rm -v "$PWD":/src:ro ubuntu:26.04 bash /src/tests/container-test.sh
